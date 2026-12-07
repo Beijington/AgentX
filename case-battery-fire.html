@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>锂离子电池模组起火模拟｜PERA SIM AgentX</title>
+  <link rel="icon" type="image/png" href="assets/images/pera-triangle-transparent.png">
+  <link rel="stylesheet" href="assets/cases.css">
+</head>
+<body>
+  <main>
+    <nav><a href="cases.html">返回案例库</a> <a href="index.html#cases">返回首页案例区</a></nav>
+    <h1>锂离子电池模组起火模拟</h1>
+    <p>本案例以 100 Ah 圆柱形锂离子电池模组为对象，参考公开研究，在 AgentX 中运行 OpenFOAM 算例，观察电芯热失控后释放的气体在燃烧过程中的流动。</p>
+    <img src="assets/images/battery-fire.jpg" width="3412" height="2160" alt="AgentX 中电池起火模拟在 30 秒时的速度幅值云图">
+    <h2>模型与工况</h2>
+    <p>参考研究将三维有限元热传播模型与 CFD 火灾模型耦合。热传播模型计算进入热失控的电芯数量，据此估算排气流量，并将其用于后续气相燃烧模拟。</p>
+    <h2>求解与结果查看</h2>
+    <p>图中展示了 OpenFOAM 的 reactingFoam 求解器在 30 秒时输出的速度幅值云图，可用于观察气流速度分布。计算已到达设定结束时间，准稳态收敛仍需另行判断。</p>
+    <p>参考研究发现，对流是驱动热失控传播的主要传热机制。论文中的模拟总放热量约为实测值的三分之一，作者指出，固体颗粒燃烧和附属部件放热可能是造成这一差异的因素。</p>
+    <p><a href="https://doi.org/10.1007/s10694-026-01924-0">查看 Fire Technology 参考论文</a></p>
+  </main>
+</body>
+</html>

@@ -3,43 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>工程仿真案例｜PERA AgentX</title>
-  <link rel="stylesheet" href="assets/cases.css">
+  <title>工程仿真案例｜PERA SIM AgentX</title>
+  <link rel="icon" type="image/png" href="assets/images/pera-triangle-transparent.png">
+  <link rel="stylesheet" href="assets/case-library.css">
 </head>
 <body>
-  <main>
-    <nav><a href="index.html#cases">返回 AgentX 官网</a></nav>
+<header>
+    <nav class="shell" aria-label="主导航">
+      <a class="brand" href="index.html#top" aria-label="PERA SIM AgentX 首页" style="--brand-width:clamp(78px, 13vw, 100px);gap:10px;white-space:nowrap">
+        <img src="assets/images/perasim-brand-preview.png" alt="" width="100" height="26" style="width:var(--brand-width);height:auto">
+        <span style="font-size:calc(var(--brand-width) * .205);line-height:1;transform:translateY(calc(var(--brand-width) * -.05))">AgentX</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#why">合作缘起</a>
+        <a href="index.html#workflow">工作方式</a>
+        <a href="cases.html" aria-current="page">案例与证据</a>
+        <a href="index.html#partner">合作流程</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="index.html#apply">测试申请</a>
+        <a href="http://183.242.0.182:8002/#/login">测试入口</a>
+      </div>
+      <button class="mobile-menu" id="mobile-menu" aria-label="打开导航" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+  <main class="shell case-library">
+    <div class="eyebrow">Engineering Case Studies</div>
     <h1>工程仿真案例</h1>
-    <article>
-      <img src="assets/images/hypermesh-door.png" width="765" height="427" alt="HyperMesh 中的车门有限元网格">
-      <h2>HyperMesh 车门前处理</h2>
-      <p>在工程师监督下，辅助完成从 CAD 几何到 CAE 网格的前处理。每扇车门预计节省 5.5 小时。</p>
-      <a href="case-hypermesh-door.html">阅览案例</a>
-    </article>
-    <article>
-      <img src="assets/images/transformer-thermal.png" loading="lazy" alt="变压器整机稳态温度云图">
-      <h2>25 kW 变压器整机稳态热分析</h2>
-      <p>使用 CalculiX 2.21 对包含 133 个部件的中频中压变压器进行稳态热分析。</p>
-      <a href="case-dynamic-response.html">阅览案例</a>
-    </article>
-    <article>
-      <img src="assets/images/photoresist-spin-coating.png" loading="lazy" alt="AgentX 中的光刻胶旋涂速度分量 comp1.v 云图与求解诊断">
-      <h2>光刻胶旋涂仿真</h2>
-      <p>采用 COMSOL 瞬态仿真，分析旋涂过程中光刻胶膜厚的变化及其与黏度、转速的关系。</p>
-      <a href="case-photoresist.html">阅览案例</a>
-    </article>
-    <article>
-      <img src="assets/images/battery-cooling.png" loading="lazy" alt="4680 电池阵列风冷仿真截面">
-      <h2>4680 电池包风冷仿真</h2>
-      <p>使用 OpenFOAM 模拟简化电池阵列的强制对流冷却。</p>
-      <a href="case-battery-cooling.html">阅览案例</a>
-    </article>
-    <article>
-      <img src="assets/images/vehicle-crash.png" loading="lazy" alt="整车碰撞等效塑性应变云图">
-      <h2>整车碰撞分析</h2>
-      <p>以 LS-DYNA 为求解工具，构建包含异常诊断与报告生成的标准交付流程。</p>
-      <a href="case-vehicle-crash.html">阅览案例</a>
-    </article>
+    <p class="lead">浏览 AgentX 在结构、流体和传热等场景中的应用，查看使用工具、仿真流程与结果。</p>
+    <div class="case-filters" role="group" aria-label="按行业筛选" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">全部案例</button>
+      <button type="button" data-filter="auto" aria-pressed="false">汽车</button>
+      <button type="button" data-filter="semi" aria-pressed="false">半导体</button>
+      <button type="button" data-filter="power" aria-pressed="false">电力电子</button>
+    </div>
+    <p class="case-count" aria-live="polite"></p>
+    <div class="proof-grid">
+        <article class="card proof-card" data-industry="auto">
+          <span class="chip proof-tag">结构前处理 / HyperMesh</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/hypermesh-door.png" width="765" height="427" loading="lazy" alt="HyperMesh 中的车门有限元网格"></figure>
+          <span class="case-industry case-industry--automotive">Automotive</span>
+          <h3>HyperMesh 车门前处理</h3>
+          <p><strong>每扇车门预计节省 5.5 小时（约 41%）。</strong>智能体辅助几何清理、网格划分和连接候选检查，工程师负责复杂修复与最终验收。</p>
+          <a class="case-link" href="case-hypermesh-door.html" aria-label="阅览 HyperMesh 车门前处理案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="semi">
+          <span class="chip proof-tag">结构分析 / AgentX 自研网格和仿真算法</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/packaging-structure.png" width="1433" height="897" loading="lazy" alt="AgentX 中的多层封装结构网格爆炸视图与网格验收面板"></figure>
+          <span class="case-industry case-industry--semiconductor">Semiconductor Packaging</span>
+          <h3>多层封装结构仿真</h3>
+          <p><strong>采用 AgentX 自研网格和仿真算法。</strong>以简化封装结构演示从几何分析、网格生成到结构求解与后处理的流程。分层视图与质量报告便于工程师复核网格。</p>
+          <a class="case-link" href="case-packaging.html" aria-label="阅览多层封装结构仿真案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="power">
+          <span class="chip proof-tag">稳态热分析 / CalculiX 2.21</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/transformer-thermal.png" loading="lazy" alt="AgentX 中的变压器整机稳态温度云图"></figure>
+          <span class="case-industry case-industry--power">Power Electronics</span>
+          <h3>25 kW 变压器热分析</h3>
+          <p>对包含 133 个部件的中频中压变压器进行整机热分析，观察绕组与磁芯同时发热时的温度分布，并通过热量守恒复核。</p>
+          <a class="case-link" href="case-dynamic-response.html" aria-label="阅览变压器整机稳态热分析案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="semi">
+          <span class="chip proof-tag">瞬态流体 / COMSOL</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/photoresist-spin-coating.png" loading="lazy" alt="AgentX 中的光刻胶旋涂速度分量 comp1.v 云图与求解诊断"></figure>
+          <span class="case-industry case-industry--semiconductor">Semiconductor Manufacturing</span>
+          <h3>光刻胶旋涂仿真</h3>
+          <p>模拟 8 英寸晶圆上的光刻胶在旋涂过程中逐渐变薄，并比较黏度和转速对膜厚的影响。</p>
+          <a class="case-link" href="case-photoresist.html" aria-label="阅览光刻胶旋涂仿真案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="auto">
+          <span class="chip proof-tag">流体与传热 / OpenFOAM</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/battery-cooling.png" loading="lazy" alt="AgentX 中的 4680 电池冷却截面温度分布和流向箭头"></figure>
+          <span class="case-industry case-industry--automotive">Automotive</span>
+          <h3>4680 电池包风冷仿真</h3>
+          <p>以简化的 4680 电池阵列为例，模拟强制空气冷却，查看电芯周围的温度分布与气流方向。</p>
+          <a class="case-link" href="case-battery-cooling.html" aria-label="阅览 4680 电池包风冷仿真案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="auto">
+          <span class="chip proof-tag">显式动力学 / LS-DYNA</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/vehicle-crash.png" loading="lazy" alt="AgentX 中的整车碰撞等效塑性应变云图"></figure>
+          <span class="case-industry case-industry--automotive">Automotive</span>
+          <h3>整车碰撞分析</h3>
+          <p>将 LS-DYNA 碰撞分析整理为标准流程，通过异常诊断和自动生成报告减少人工调试与整理。目标是将分析交付周期从 3–5 天缩短至 24 小时以内。</p>
+          <a class="case-link" href="case-vehicle-crash.html" aria-label="阅览整车碰撞分析案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="semi">
+          <span class="chip proof-tag">瞬态热–结构耦合 / COMSOL</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/solder-creep.jpg" loading="lazy" alt="芯片、焊点与电路板的仿真网格"></figure>
+          <span class="case-industry case-industry--semiconductor">Semiconductor Packaging</span>
+          <h3>焊点黏塑性蠕变</h3>
+          <p>模拟芯片从开机到待机的热历程，使用 Anand 黏塑性模型分析芯片、PCB 与焊料的热膨胀差异如何导致焊点应力与应变累积。</p>
+          <a class="case-link" href="case-solder-creep.html" aria-label="阅览焊点黏塑性蠕变案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="auto">
+          <span class="chip proof-tag">热失控与燃烧 / OpenFOAM</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/battery-fire.jpg" loading="lazy" alt="AgentX 中电池起火模拟在 30 秒时的速度幅值云图"></figure>
+          <span class="case-industry case-industry--automotive">Automotive</span>
+          <h3>锂离子电池模组起火模拟</h3>
+          <p>以 100 Ah 圆柱形锂离子电池模组为例，参考文献中的热失控传播与火灾耦合模型，使用 OpenFOAM 模拟起火后的气相燃烧与流动。</p>
+          <a class="case-link" href="case-battery-fire.html" aria-label="阅览锂离子电池模组起火模拟案例">阅览</a>
+        </article>
+      </div>
   </main>
+<footer>
+    <div class="shell footer-row">
+      <img src="assets/images/pera-footer-banner.png" width="2365" height="412" loading="lazy" alt="安世亚太 · 仿真世界 数智未来" style="width:min(100%, 380px);height:auto;mix-blend-mode:multiply">
+      <div class="footer-links"><a href="#top">返回顶部</a><a href="https://www.peraglobal.com/" target="_blank" rel="noopener">安世亚太官网</a></div>
+    </div>
+  </footer>
+  <script src="assets/case-library.js" defer></script>
 </body>
 </html>

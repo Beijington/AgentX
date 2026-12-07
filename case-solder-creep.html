@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>焊点黏塑性蠕变｜PERA SIM AgentX</title>
+  <link rel="icon" type="image/png" href="assets/images/pera-triangle-transparent.png">
+  <link rel="stylesheet" href="assets/cases.css">
+</head>
+<body>
+  <main>
+    <nav><a href="cases.html">返回案例库</a> <a href="index.html#cases">返回首页案例区</a></nav>
+    <h1>焊点黏塑性蠕变</h1>
+    <p>本案例用 COMSOL 分析两个硅芯片从开机到待机的 6 小时内，芯片、电路板与焊料的热膨胀差异对焊点的影响。</p>
+    <img src="assets/images/solder-creep.jpg" alt="芯片、焊点与电路板的仿真网格">
+    <h2>模型与工况</h2>
+    <p>模型包含硅芯片、FR4 电路板、铜和 60Sn–40Pb 焊点。环境温度为 20 °C，芯片体积热源在开机时逐步升至 50 MW/m³，转入待机时降至 10 MW/m³。</p>
+    <h2>求解与结果查看</h2>
+    <p>先计算瞬态温度场，再将温度历程传入固体力学模型，以 Anand 黏塑性模型计算焊点应变随时间的累积。对比 4 小时和 6 小时的温度分布，并查看 6 小时的等效应力、位移以及代表点的剪应变时程。</p>
+    <p><a href="https://cn.comsol.com/model/viscoplastic-creep-in-solder-joints-4488">COMSOL 参考模型</a></p>
+  </main>
+</body>
+</html>
