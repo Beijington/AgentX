@@ -5,14 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>整车碰撞分析｜PERA AgentX</title>
   <link rel="icon" type="image/png" href="assets/images/pera-triangle-transparent.png">
+  <link rel="stylesheet" href="assets/case-library.css">
   <link rel="stylesheet" href="assets/cases.css">
 </head>
 <body>
+<header>
+    <nav class="shell" aria-label="主导航">
+      <a class="brand" href="index.html#top">
+        <span class="brand-mark"><img src="assets/images/pera-triangle-transparent.png" alt="" width="32" height="32"></span>
+        <span>PERA AgentX | 工程智能共创计划</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#why">智能共创</a>
+        <a href="cases.html">案例与证据</a>
+        <a href="index.html#partner">合作流程</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="index.html#apply">测试申请</a>
+      </div>
+      <button class="mobile-menu" id="mobile-menu" aria-label="打开导航" aria-expanded="false">☰</button>
+    </nav>
+  </header>
   <main>
     <nav><a href="index.html#cases">返回案例区</a> <a href="cases.html">查看案例列表</a></nav>
     <h1>整车碰撞分析</h1>
-    <p>使用 LS-DYNA 进行整车显式动力学碰撞分析。下图展示碰撞过程中的等效塑性应变分布。</p>
-    <img src="assets/images/vehicle-crash.png" alt="AgentX 中的整车碰撞等效塑性应变云图">
+    <p>使用 LS-DYNA 进行整车显式动力学碰撞分析。影片展示碰撞过程中的等效塑性应变分布。</p>
+    <figure class="case-demo">
+      <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="assets/images/vehicle-crash-mesh.jpg" aria-label="整车碰撞分析演示">
+        <source src="assets/videos/vehicle-crash.mp4" type="video/mp4">
+      </video>
+      <figcaption class="case-demo-caption">
+        <div class="case-demo-meta">
+          <span data-video-duration>影片长度｜读取中</span>
+          <span class="case-demo-notes">影片经加速处理，演示在客户现场完成。</span>
+        </div>
+        <button class="btn btn-primary" type="button" disabled title="产品资料准备中">AgentX 产品手册下载</button>
+      </figcaption>
+    </figure>
     <h2>标准化交付流程</h2>
     <p>将碰撞分析的执行步骤、异常诊断和报告生成纳入统一流程，减少重复调试与人工整理，降低交付结果因操作差异而波动的风险。</p>
     <h2>验证目标</h2>
@@ -22,5 +50,6 @@
       <li>将结果离散度从约 ±15%–20% 控制在 ±5% 以内。</li>
     </ul>
   </main>
+  <script src="assets/case-library.js" defer></script>
 </body>
 </html>

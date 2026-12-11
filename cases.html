@@ -10,9 +10,9 @@
 <body>
 <header>
     <nav class="shell" aria-label="主导航">
-      <a class="brand" href="index.html#top" aria-label="PERA SIM AgentX 首页" style="--brand-width:clamp(78px, 13vw, 100px);gap:10px;white-space:nowrap">
-        <img src="assets/images/perasim-brand-preview.png" alt="" width="100" height="26" style="width:var(--brand-width);height:auto">
-        <span style="font-size:calc(var(--brand-width) * .205);line-height:1;transform:translateY(calc(var(--brand-width) * -.05))">AgentX</span>
+      <a class="brand" href="index.html#top">
+        <span class="brand-mark"><img src="assets/images/pera-triangle-transparent.png" alt="" width="32" height="32"></span>
+        <span>PERA AgentX | 工程智能共创计划</span>
       </a>
       <div class="nav-links" id="nav-links">
         <a href="index.html#why">智能共创</a>
@@ -20,7 +20,6 @@
         <a href="index.html#partner">合作流程</a>
         <a href="index.html#faq">常见问题</a>
         <a href="index.html#apply">测试申请</a>
-        <a href="http://183.242.0.182:8002/#/login">测试入口</a>
       </div>
       <button class="mobile-menu" id="mobile-menu" aria-label="打开导航" aria-expanded="false">☰</button>
     </nav>
@@ -34,16 +33,17 @@
       <button type="button" data-filter="auto" aria-pressed="false">汽车</button>
       <button type="button" data-filter="semi" aria-pressed="false">半导体</button>
       <button type="button" data-filter="power" aria-pressed="false">电力电子</button>
+      <button type="button" data-filter="equipment" aria-pressed="false">流程设备</button>
     </div>
     <p class="case-count" aria-live="polite"></p>
     <div class="proof-grid">
         <article class="card proof-card" data-industry="auto">
-          <span class="chip proof-tag">结构前处理 / HyperMesh</span>
-          <figure class="case-image case-image--cover"><img src="assets/images/hypermesh-door.png" width="765" height="427" loading="lazy" alt="HyperMesh 中的车门有限元网格"></figure>
+          <span class="chip proof-tag">显式动力学 / LS-DYNA</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/vehicle-crash-mesh.jpg" width="3456" height="2234" loading="lazy" style="object-position: center bottom" alt="AgentX 中的整车碰撞网格，显示车身与碰撞壁障"></figure>
           <span class="case-industry case-industry--automotive">Automotive</span>
-          <h3>HyperMesh 车门前处理</h3>
-          <p><strong>每扇车门预计节省 5.5 小时（约 41%）。</strong>智能体辅助几何清理、网格划分和连接候选检查，工程师负责复杂修复与最终验收。</p>
-          <a class="case-link" href="case-hypermesh-door.html" aria-label="阅览 HyperMesh 车门前处理案例">阅览</a>
+          <h3>整车碰撞分析</h3>
+          <p>将 LS-DYNA 碰撞分析整理为标准流程，通过异常诊断和自动生成报告减少人工调试与整理。目标是将分析交付周期从 3–5 天缩短至 24 小时以内。</p>
+          <a class="case-link" href="case-vehicle-crash.html" aria-label="阅览整车碰撞分析案例">阅览</a>
         </article>
         <article class="card proof-card" data-industry="semi">
           <span class="chip proof-tag">结构分析 / AgentX 自研网格和仿真算法</span>
@@ -52,6 +52,14 @@
           <h3>多层封装结构仿真</h3>
           <p><strong>采用 AgentX 自研网格和仿真算法。</strong>以简化封装结构演示从几何分析、网格生成到结构求解与后处理的流程。分层视图与质量报告便于工程师复核网格。</p>
           <a class="case-link" href="case-packaging.html" aria-label="阅览多层封装结构仿真案例">阅览</a>
+        </article>
+        <article class="card proof-card" data-industry="equipment">
+          <span class="chip proof-tag">静力结构分析 / Ansys Mechanical</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/horizontal-tank.jpg" loading="lazy" alt="AgentX 中的卧式储罐等效应力云图"></figure>
+          <span class="case-industry">Process Equipment</span>
+          <h3>卧式储罐结构仿真</h3>
+          <p>通过 AgentX 在 Ansys Mechanical 中开展静力结构分析，查看罐体与接管附近的应力分布，并复用求解流程，加快工况迭代。</p>
+          <a class="case-link" href="case-horizontal-tank.html" aria-label="阅览卧式储罐结构仿真案例">阅览</a>
         </article>
         <article class="card proof-card" data-industry="power">
           <span class="chip proof-tag">稳态热分析 / CalculiX 2.21</span>
@@ -76,14 +84,6 @@
           <h3>4680 电池包风冷仿真</h3>
           <p>以简化的 4680 电池阵列为例，模拟强制空气冷却，查看电芯周围的温度分布与气流方向。</p>
           <a class="case-link" href="case-battery-cooling.html" aria-label="阅览 4680 电池包风冷仿真案例">阅览</a>
-        </article>
-        <article class="card proof-card" data-industry="auto">
-          <span class="chip proof-tag">显式动力学 / LS-DYNA</span>
-          <figure class="case-image case-image--cover"><img src="assets/images/vehicle-crash-mesh.jpg" width="3456" height="2234" loading="lazy" style="object-position: center bottom" alt="AgentX 中的整车碰撞网格，显示车身与碰撞壁障"></figure>
-          <span class="case-industry case-industry--automotive">Automotive</span>
-          <h3>整车碰撞分析</h3>
-          <p>将 LS-DYNA 碰撞分析整理为标准流程，通过异常诊断和自动生成报告减少人工调试与整理。目标是将分析交付周期从 3–5 天缩短至 24 小时以内。</p>
-          <a class="case-link" href="case-vehicle-crash.html" aria-label="阅览整车碰撞分析案例">阅览</a>
         </article>
         <article class="card proof-card" data-industry="semi">
           <span class="chip proof-tag">瞬态热–结构耦合 / COMSOL</span>

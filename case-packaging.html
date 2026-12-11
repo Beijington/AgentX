@@ -5,15 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>多层封装结构仿真｜PERA AgentX</title>
   <link rel="icon" type="image/png" href="assets/images/pera-triangle-transparent.png">
+  <link rel="stylesheet" href="assets/case-library.css">
   <link rel="stylesheet" href="assets/cases.css">
 </head>
 <body>
+<header>
+    <nav class="shell" aria-label="主导航">
+      <a class="brand" href="index.html#top">
+        <span class="brand-mark"><img src="assets/images/pera-triangle-transparent.png" alt="" width="32" height="32"></span>
+        <span>PERA AgentX | 工程智能共创计划</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#why">智能共创</a>
+        <a href="cases.html">案例与证据</a>
+        <a href="index.html#partner">合作流程</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="index.html#apply">测试申请</a>
+      </div>
+      <button class="mobile-menu" id="mobile-menu" aria-label="打开导航" aria-expanded="false">☰</button>
+    </nav>
+  </header>
   <main>
     <nav><a href="index.html#cases">返回案例区</a> <a href="cases.html">查看案例列表</a></nav>
     <h1>多层封装结构仿真</h1>
     <p>以简化的半导体封装结构为例，演示 AgentX 如何使用自研网格和仿真算法，完成从几何分析、网格生成到结构求解与后处理的流程。</p>
-    <img src="assets/images/packaging-structure.png" width="1433" height="897" alt="多层封装结构网格爆炸视图与网格验收面板">
-    <p>分层爆炸视图便于查看封装内部结构和各层网格，网格质量报告帮助工程师定位待复核项。</p>
+    <figure class="case-demo" data-workflow-demo>
+      <video autoplay muted playsinline disablepictureinpicture disableremoteplayback preload="metadata"
+        poster="assets/images/geometry-processing-poster.jpg" aria-label="多层封装结构仿真全流程演示"></video>
+      <figcaption class="case-demo-caption">
+        <div class="case-demo-meta">
+          <span data-video-duration>影片长度｜读取中</span>
+          <span data-workflow-stage>几何处理</span>
+          <span class="case-demo-notes">影片经加速处理，案例已在客户现场验证。</span>
+        </div>
+        <button class="btn btn-primary" type="button" disabled title="产品资料准备中">AgentX 产品手册下载</button>
+      </figcaption>
+    </figure>
+    <h2>场景与分析目标</h2>
+    <p>多层封装由多个相邻部件组成。开展结构仿真时，工程师需要核对各层的几何与装配关系，检查网格能否表达关键几何特征，再配置求解并复核结果。</p>
+    <h2>演示流程</h2>
+    <p>影片依次呈现几何处理、网格生成、配置求解、结果可视化和报告预览。工程师可以沿着同一流程回看模型、网格和求解设置，定位需要复核的环节。</p>
+    <h2>工程价值</h2>
+    <p>多层封装仿真的前处理往往耗费大量人工时间。工程师需要逐一判断各层几何和装配应如何处理，再制定网格划分方案、生成网格并反复检查质量。AgentX 辅助分析模型特征、提出几何处理与网格划分建议，并将网格生成和质量检查纳入同一流程，减少重复操作和手动试错，让工程师把时间集中在关键方案判断上。</p>
+    <p>几何处理、网格生成、求解配置和结果复核按统一步骤衔接，形成可信、可执行、可复用的完整仿真流程，便于团队在同类封装任务中沿用并复核。</p>
   </main>
+  <script src="assets/workflow-stages.js" defer></script>
+  <script src="assets/case-library.js" defer></script>
 </body>
 </html>

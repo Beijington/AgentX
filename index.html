@@ -93,8 +93,7 @@
       background: var(--canvas); border-bottom: 1px solid var(--line);
     }
     nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .actions .test-entry { background: #4475aa; color: white; border-color: transparent; }
-    .brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 750; letter-spacing: -.03em; }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: clamp(12px, 3.8vw, 18px); font-weight: 600; line-height: 1.3; }
     .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; flex: 0 0 32px; }
     .brand-mark img { width: 32px; height: 32px; object-fit: contain; display: block; }
     .nav-links { display: flex; gap: 25px; align-items: center; margin-left: auto; }
@@ -210,7 +209,7 @@
     .workflow-collab div { display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,.88); font-size: 14px; line-height: 1.55; }
     .workflow-collab i { flex: 0 0 7px; width: 7px; height: 7px; margin-top: .55em; border-radius: 50%; background: white; box-shadow: 0 0 16px rgba(255,255,255,.75); }
 
-    .proof-card { min-height: 310px; display: flex; flex-direction: column; }
+    .proof-card { position: relative; min-height: 310px; display: flex; flex-direction: column; }
     .proof-image { min-height: 168px; border: 1px dashed #c9c9c4; border-radius: 16px; background: var(--panel); display: grid; place-items: center; color: #858580; text-align: center; padding: 20px; margin-bottom: 24px; }
     .proof-image strong { display: block; color: #4d4d49; margin-bottom: 5px; }
     .proof-card p { color: var(--muted); font-size: 14px; margin: 0; }
@@ -225,6 +224,8 @@
       #cases .section-intro h2 { font-size: clamp(2.25rem, 5.1vw, 4.5rem); }
     }
     .proof-card .case-link { align-self: flex-start; margin-top: auto; padding-top: 16px; }
+    .proof-card .case-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+    .proof-card:has(.case-link:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
     .proof-card h3 { font-size: clamp(1.125rem, 1.65vw, 1.5rem); }
     .case-image { box-sizing: border-box; width: 100%; aspect-ratio: 16 / 10; min-height: 0; margin: 0 0 16px; overflow: hidden; border-radius: 16px; background: var(--panel); }
     .case-image img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; }
@@ -387,17 +388,16 @@
 
   <header>
     <nav class="shell" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="PERA SIM AgentX 首页" style="--brand-width:clamp(78px, 13vw, 100px);gap:10px;white-space:nowrap">
-        <img src="assets/images/perasim-brand-preview.png" alt="" width="100" height="26" style="width:var(--brand-width);height:auto">
-        <span style="font-size:calc(var(--brand-width) * .205);line-height:1;transform:translateY(calc(var(--brand-width) * -.05))">AgentX</span>
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="assets/images/pera-triangle-transparent.png" alt="" width="32" height="32"></span>
+        <span>PERA AgentX | 工程智能共创计划</span>
       </a>
       <div class="nav-links" id="nav-links">
         <a href="#why">智能共创</a>
-        <a href="#cases">案例与证据</a>
+        <a href="cases.html">案例与证据</a>
         <a href="#partner">合作流程</a>
         <a href="#faq">常见问题</a>
         <a href="#apply">测试申请</a>
-        <a href="http://183.242.0.182:8002/#/login">测试入口</a>
       </div>
       <button class="mobile-menu" id="mobile-menu" aria-label="打开导航" aria-expanded="false">☰</button>
     </nav>
@@ -415,7 +415,6 @@
           <h1>共同定义下一代<br>工程仿真工作方式</h1>
           <div class="actions">
             <a class="btn btn-primary" href="#apply">测试申请</a>
-            <a class="btn test-entry" href="http://183.242.0.182:8002/#/login">测试入口</a>
             <a class="btn btn-secondary" href="#demo">观看 AgentX 演示</a>
           </div>
         </div>
@@ -521,12 +520,12 @@
       </div>
       <div class="proof-grid">
         <article class="card proof-card">
-          <span class="chip proof-tag">结构前处理 / HyperMesh</span>
-          <figure class="case-image case-image--cover"><img src="assets/images/hypermesh-door.png" width="765" height="427" loading="lazy" alt="HyperMesh 中的车门有限元网格"></figure>
+          <span class="chip proof-tag">显式动力学 / LS-DYNA</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/vehicle-crash-mesh.jpg" width="3456" height="2234" loading="lazy" style="object-position: center bottom" alt="AgentX 中的整车碰撞网格，显示车身与碰撞壁障"></figure>
           <span class="case-industry case-industry--automotive">Automotive</span>
-          <h3>HyperMesh 车门前处理</h3>
-          <p><strong>每扇车门预计节省 5.5 小时（约 41%）。</strong>智能体辅助几何清理、网格划分和连接候选检查，工程师负责复杂修复与最终验收。</p>
-          <a class="case-link" href="case-hypermesh-door.html" aria-label="阅览 HyperMesh 车门前处理案例">阅览</a>
+          <h3>整车碰撞分析</h3>
+          <p>将 LS-DYNA 碰撞分析整理为标准流程，通过异常诊断和自动生成报告减少人工调试与整理。目标是将分析交付周期从 3–5 天缩短至 24 小时以内。</p>
+          <a class="case-link" href="case-vehicle-crash.html" aria-label="阅览整车碰撞分析案例">阅览</a>
         </article>
         <article class="card proof-card">
           <span class="chip proof-tag">结构分析 / AgentX 自研网格和仿真算法</span>
@@ -535,6 +534,14 @@
           <h3>多层封装结构仿真</h3>
           <p><strong>采用 AgentX 自研网格和仿真算法。</strong>以简化封装结构演示从几何分析、网格生成到结构求解与后处理的流程。分层视图与质量报告便于工程师复核网格。</p>
           <a class="case-link" href="case-packaging.html" aria-label="阅览多层封装结构仿真案例">阅览</a>
+        </article>
+        <article class="card proof-card">
+          <span class="chip proof-tag">静力结构分析 / Ansys Mechanical</span>
+          <figure class="case-image case-image--cover"><img src="assets/images/horizontal-tank.jpg" loading="lazy" alt="AgentX 中的卧式储罐等效应力云图"></figure>
+          <span class="case-industry">Process Equipment</span>
+          <h3>卧式储罐结构仿真</h3>
+          <p>通过 AgentX 在 Ansys Mechanical 中开展静力结构分析，查看罐体与接管附近的应力分布，并复用求解流程，加快工况迭代。</p>
+          <a class="case-link" href="case-horizontal-tank.html" aria-label="阅览卧式储罐结构仿真案例">阅览</a>
         </article>
         <article class="card proof-card">
           <span class="chip proof-tag">稳态热分析 / CalculiX 2.21</span>
@@ -559,14 +566,6 @@
           <h3>4680 电池包风冷仿真</h3>
           <p>以简化的 4680 电池阵列为例，模拟强制空气冷却，查看电芯周围的温度分布与气流方向。</p>
           <a class="case-link" href="case-battery-cooling.html" aria-label="阅览 4680 电池包风冷仿真案例">阅览</a>
-        </article>
-        <article class="card proof-card">
-          <span class="chip proof-tag">显式动力学 / LS-DYNA</span>
-          <figure class="case-image case-image--cover"><img src="assets/images/vehicle-crash-mesh.jpg" width="3456" height="2234" loading="lazy" style="object-position: center bottom" alt="AgentX 中的整车碰撞网格，显示车身与碰撞壁障"></figure>
-          <span class="case-industry case-industry--automotive">Automotive</span>
-          <h3>整车碰撞分析</h3>
-          <p>将 LS-DYNA 碰撞分析整理为标准流程，通过异常诊断和自动生成报告减少人工调试与整理。目标是将分析交付周期从 3–5 天缩短至 24 小时以内。</p>
-          <a class="case-link" href="case-vehicle-crash.html" aria-label="阅览整车碰撞分析案例">阅览</a>
         </article>
       </div>
       <section class="engineering-value" id="engineering-value" aria-label="AgentX 工程价值">
@@ -721,6 +720,7 @@
     </div>
   </footer>
 
+  <script src="assets/workflow-stages.js"></script>
   <script>
     const menuButton = document.getElementById('mobile-menu');
     const navLinks = document.getElementById('nav-links');
@@ -751,43 +751,6 @@
       if (productDownload.getAttribute('aria-disabled') === 'true') event.preventDefault();
     });
 
-    const videoStages = {
-      geometry: {
-        label: '几何处理',
-        src: 'assets/videos/geometry-processing.mp4?v=20261125',
-        poster: 'assets/images/geometry-processing-poster.jpg',
-        skipStart: 0,
-        description: '几何处理｜仿真前处理辅助：在已支持的格式和验证场景内，解析几何与装配、检查基础质量，并给出部件角色与处理建议。'
-      },
-      mesh: {
-        label: '网格生成',
-        src: 'assets/videos/mesh-generation.mp4?v=20261125',
-        poster: 'assets/images/mesh-generation-poster.jpg',
-        skipStart: 0.08,
-        description: '网格生成｜根据几何特征与规则建议网格方案，在适用场景中调用已接入工具生成网格并检查质量。'
-      },
-      solve: {
-        label: '配置求解',
-        src: 'assets/videos/simulation-solving.mp4?v=20261125',
-        poster: 'assets/images/simulation-solving-poster.jpg',
-        skipStart: 0.08,
-        description: '配置求解｜匹配求解器参数、定义材料本构，调度计算资源、监控进程并提交任务；异常时定位中断根因，分析报错并给出修正建议。'
-      },
-      visualize: {
-        label: '可视化',
-        src: 'assets/videos/visualization.mp4?v=20261125',
-        poster: 'assets/images/visualization-poster.jpg',
-        skipStart: 0.08,
-        description: '可视化｜整理关键结果并生成云图与图表，帮助工程师快速检查和解读结果。'
-      },
-      report: {
-        label: '报告预览',
-        src: 'assets/videos/report-preview.mp4?v=20261125',
-        poster: 'assets/images/report-preview-poster.jpg',
-        skipStart: 0.08,
-        description: '报告预览｜汇总模型、设置、执行过程与关键结果，生成结构化报告供工程师审核。'
-      }
-    };
 
     function playCurrentVideo() {
       sequenceComplete = false;
